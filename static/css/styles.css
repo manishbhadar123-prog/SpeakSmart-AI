@@ -1,0 +1,141 @@
+/* SpeakSmart AI Pro Custom Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #0b0f19;
+    color: #f1f5f9;
+}
+
+/* Accessible Focus Indicators */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 2px;
+}
+
+/* Minimum WCAG Touch/Pointer Target Sizing */
+button,
+[role="tab"],
+select {
+    min-block-size: 24px;
+    min-inline-size: 24px;
+}
+
+/* Visually Hidden Utility (keeps text in accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Glassmorphic Panels */
+.glass-panel {
+    background: rgba(17, 24, 39, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Native Modal Dialog Rules (Modern Web Guidance) */
+dialog:modal {
+    overscroll-behavior: contain;
+    max-height: 92vh;
+    margin: auto;
+}
+
+dialog::backdrop {
+    background-color: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+/* Recording Pulse Animation */
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 14px rgba(239, 68, 68, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+.recording-pulse {
+    animation: pulse-ring 1.8s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+/* Tab Active Styles */
+.tab-btn[aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(109, 40, 217, 0.9));
+    color: #ffffff;
+    border-color: rgba(129, 140, 248, 0.6);
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Print Formatting for Academic Evaluation Report */
+@media print {
+    body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+    }
+
+    header,
+    main,
+    footer,
+    .no-print {
+        display: none !important;
+    }
+
+    dialog#report-dialog[open] {
+        position: static !important;
+        display: block !important;
+        max-height: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    dialog#report-dialog::backdrop {
+        display: none !important;
+    }
+}

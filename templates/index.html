@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakSmart AI Pro | Communication, Grammar &amp; Interview Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <a href="#main-content" class="visually-hidden bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold fixed top-2 left-2 z-50">
+        Skip to main content
+    </a>
+
+    <!-- Live Region for Screen Reader Status Updates -->
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Top Header -->
+    <header class="border-b border-slate-800/80 bg-slate-900/75 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20" aria-hidden="true">
+                    <i class="fas fa-brain text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 id="page-title" tabindex="-1" class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        SpeakSmart <span class="text-indigo-400">AI</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold">Pro Academic Suite</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">NLP Grammar Studio &bull; AI Mock Interviewer &bull; SQLite Analytics</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center space-x-2 bg-slate-800/80 border border-slate-700/60 rounded-lg px-3 py-1.5">
+                    <label for="student-name-input" class="text-xs text-indigo-300 font-semibold">
+                        <i class="fas fa-user-graduate mr-1" aria-hidden="true"></i>Student:
+                    </label>
+                    <input type="text" id="student-name-input" autocomplete="name" placeholder="Name / Roll No." class="bg-transparent text-xs text-slate-100 placeholder-slate-400 focus:outline-none w-32 sm:w-36">
+                </div>
+
+                <button type="button" id="open-settings-btn" class="text-xs font-semibold text-slate-200 hover:text-white px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fas fa-sliders text-indigo-400" aria-hidden="true"></i>
+                    <span>AI &amp; Voice Settings</span>
+                    <span id="ai-mode-dot" class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Workspace Tab Bar -->
+        <nav aria-label="Workspace Views" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3">
+            <div role="tablist" aria-label="SpeakSmart Tools" class="flex flex-wrap gap-2">
+                <button type="button" role="tab" id="tab-studio" aria-selected="true" aria-controls="panel-studio" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fas fa-microphone-lines" aria-hidden="true"></i> Speech &amp; Grammar Studio
+                </button>
+                <button type="button" role="tab" id="tab-interview" aria-selected="false" aria-controls="panel-interview" tabindex="-1" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fas fa-user-tie" aria-hidden="true"></i> AI Mock Interviewer
+                </button>
+                <button type="button" role="tab" id="tab-vocab" aria-selected="false" aria-controls="panel-vocab" tabindex="-1" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fas fa-spell-check" aria-hidden="true"></i> Vocabulary &amp; Pronunciation Lab
+                </button>
+                <button type="button" role="tab" id="tab-analytics" aria-selected="false" aria-controls="panel-analytics" tabindex="-1" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fas fa-chart-line" aria-hidden="true"></i> Progress &amp; History
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: SPEECH & GRAMMAR STUDIO                            -->
+        <!-- ========================================================= -->
+        <div id="panel-studio" role="tabpanel" aria-labelledby="tab-studio" class="space-y-8">
+
+            <!-- Scenario Banner -->
+            <section class="glass-panel rounded-2xl p-6 border border-slate-800 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <div class="lg:col-span-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
+                            <i class="fas fa-circle text-[8px] animate-pulse" aria-hidden="true"></i> Local NLP + Optional Gemini Engine Ready
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                            Speech, Grammar &amp; Executive Rewriter
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+                            Speak into your microphone or enter text. Receive instant grammar corrections, passive voice alerts, filler-word tracking, confidence scoring, and a side-by-side <strong class="text-indigo-300">Pro Rewrite</strong>.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/60">
+                        <label for="scenario-selector" class="block text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2">
+                            <i class="fas fa-bullseye mr-1" aria-hidden="true"></i> Practice Scenario
+                        </label>
+                        <select id="scenario-selector" class="w-full bg-slate-800 text-slate-100 text-sm rounded-lg p-2.5 border border-slate-700 focus:border-indigo-500">
+                            {% for sc in scenarios %}
+                                <option value="{{ sc.id }}" data-prompt="{{ sc.prompt }}" data-tips="{{ sc.tips }}">
+                                    {{ sc.title }} ({{ sc.category }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div id="scenario-prompt-box" class="mt-4 p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/30">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-lightbulb text-indigo-400 mt-1 text-base" aria-hidden="true"></i>
+                        <div>
+                            <h3 class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-1">Scenario Assignment</h3>
+                            <p id="scenario-prompt-text" class="text-sm text-slate-200 font-medium mb-1">
+                                Introduce yourself to a hiring manager or academic panel. Mention your background, current focus, and what drives you.
+                            </p>
+                            <p id="scenario-tips-text" class="text-xs text-indigo-300/80">
+                                Examiner Tip: Avoid starting with 'Myself...'. State your name clearly, highlight 1-2 major strengths, and maintain a steady pace (130-150 WPM).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input + Live Waveform Card -->
+            <section class="glass-panel rounded-2xl p-6 border border-slate-800 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between pb-4 mb-4 border-b border-slate-800 gap-4">
+                    <div class="flex items-center space-x-3">
+                        <button id="mic-btn" type="button" aria-label="Start or stop microphone recording" class="w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition shadow-lg shadow-indigo-600/30">
+                            <i class="fas fa-microphone text-lg" aria-hidden="true"></i>
+                        </button>
+                        <div>
+                            <span id="mic-status" class="text-xs font-semibold text-slate-200 block">
+                                Click mic to speak, or type/paste your speech below
+                            </span>
+                            <span class="text-[11px] text-slate-400">Live audio waveform &amp; browser speech-to-text</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Audio Waveform Canvas -->
+                    <div class="flex-grow max-w-xs hidden sm:block">
+                        <canvas id="audio-waveform" width="280" height="40" aria-label="Live microphone audio waveform" class="w-full h-10 rounded-lg bg-slate-900/90 border border-slate-800"></canvas>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <div id="recording-timer" class="hidden text-sm font-mono px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold flex items-center gap-2">
+                            <i class="fas fa-record-vinyl animate-spin text-xs" aria-hidden="true"></i> 00:00
+                        </div>
+                        <button id="load-sample-btn" type="button" class="text-xs font-semibold text-indigo-300 hover:text-white px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                            <i class="fas fa-flask mr-1" aria-hidden="true"></i> Load Sample
+                        </button>
+                        <button id="clear-btn" type="button" class="text-xs font-semibold text-slate-300 hover:text-rose-300 px-3 py-2 rounded-lg hover:bg-slate-800 transition">
+                            <i class="fas fa-trash-can mr-1" aria-hidden="true"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="text-input" class="block text-xs font-semibold text-slate-300 mb-2">
+                        Your Spoken Transcript or Written Response
+                    </label>
+                    <textarea id="text-input" rows="5" class="w-full bg-slate-900/90 text-slate-100 placeholder-slate-400 p-4 rounded-xl border border-slate-700/80 focus:border-indigo-500 font-normal text-sm leading-relaxed" placeholder="Click the microphone button to dictate in real-time, or type your response here..."></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center space-x-2 text-xs text-slate-400">
+                        <i class="fas fa-database text-indigo-400" aria-hidden="true"></i>
+                        <span>Every evaluation is saved automatically to your SQLite Progress History</span>
+                    </div>
+
+                    <button id="analyze-btn" type="button" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition flex items-center gap-2">
+                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        <span>Analyze Communication</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Empty State -->
+            <section id="empty-state" class="text-center py-10">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400 mb-4">
+                    <i class="fas fa-chart-pie text-2xl text-indigo-400" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">Ready for Evaluation</h3>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">
+                    Record via microphone, click <strong class="text-slate-200">Load Sample</strong> to test immediately, or type your own response and click <strong class="text-slate-200">Analyze Communication</strong>.
+                </p>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="hidden space-y-8">
+                <!-- Overall Score & Confidence Banner -->
+                <div class="glass-panel rounded-2xl p-6 border border-slate-800 shadow-2xl">
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-center">
+                        <div class="flex items-center justify-center lg:justify-start gap-4">
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 flex flex-col items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0">
+                                <span id="overall-score-display" class="text-3xl font-extrabold text-white font-mono">--</span>
+                                <span class="text-[10px] uppercase font-bold text-indigo-200 tracking-wider">Score / 100</span>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span id="grade-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-xs">
+                                        Grade --
+                                    </span>
+                                    <span id="confidence-badge" class="px-2.5 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-500/30 font-semibold text-xs">
+                                        Tone: --
+                                    </span>
+                                </div>
+                                <h3 id="level-badge" class="text-lg font-bold text-white">Communicator Level</h3>
+                                <p id="tone-feedback" class="text-xs text-slate-300 mt-0.5">Tone Analysis</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Grammar</span>
+                                <span id="score-grammar" class="text-xl font-extrabold text-white font-mono">--</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">Weight 25%</span>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Vocabulary</span>
+                                <span id="score-vocab" class="text-xl font-extrabold text-white font-mono">--</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">Weight 25%</span>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Filler Control</span>
+                                <span id="score-fillers" class="text-xl font-extrabold text-white font-mono">--</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">Weight 25%</span>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Fluency &amp; WPM</span>
+                                <span id="score-fluency" class="text-xl font-extrabold text-white font-mono">--</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">Weight 25%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <div class="text-xs text-slate-400">
+                            <i class="fas fa-graduation-cap text-indigo-400 mr-1.5" aria-hidden="true"></i>
+                            Confidence Score: <strong id="confidence-score-text" class="text-slate-200">--/100</strong> &bull; Saved to Progress Database
+                        </div>
+                        <button type="button" id="open-report-btn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition flex items-center gap-2">
+                            <i class="fas fa-file-invoice text-indigo-400" aria-hidden="true"></i>
+                            Generate Official Academic Evaluation Sheet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Side-by-Side Pro Rewrite Comparison -->
+                <div class="glass-panel rounded-2xl p-6 border border-indigo-500/30 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="fas fa-sparkles text-indigo-400" aria-hidden="true"></i>
+                                Smart Auto-Rewriter: Original vs. Executive Version
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                Generated by <span id="rewrite-source-badge" class="text-indigo-300 font-semibold">Local NLP Polisher</span>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="listen-rewrite-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/30 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fas fa-volume-high" aria-hidden="true"></i> Listen Pro Version
+                            </button>
+                            <button type="button" id="copy-rewrite-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fas fa-copy" aria-hidden="true"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Interactive Annotated Draft</span>
+                            <div id="annotated-transcript" class="text-slate-200 text-sm leading-relaxed"></div>
+                            <div class="mt-3 pt-2 border-t border-slate-800 flex flex-wrap gap-3 text-[11px] text-slate-400">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Filler</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-400 inline-block"></span> Grammar</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-400 inline-block"></span> Vocabulary</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block mb-2">Polished Executive Rewrite</span>
+                            <p id="pro-rewrite-text" class="text-slate-100 text-sm leading-relaxed font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Breakdown Columns -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel rounded-2xl p-5 border border-slate-800 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <i class="fas fa-microphone-slash text-amber-400" aria-hidden="true"></i>
+                                Filler Words &amp; Hedges
+                            </h3>
+                            <span id="metric-fillers-count" class="text-xs font-mono font-bold text-amber-400">--</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-3">Hesitant padding sounds and tentative hedging words detected.</p>
+                        <div id="fillers-list" class="flex flex-wrap gap-2"></div>
+                        <div id="hedges-box" class="mt-3 pt-3 border-t border-slate-800 hidden">
+                            <span class="text-[11px] font-bold text-violet-300 block mb-1">Hedging / Assertiveness Check:</span>
+                            <p id="hedges-detail" class="text-xs text-slate-300"></p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5 border border-slate-800 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <i class="fas fa-spell-check text-rose-400" aria-hidden="true"></i>
+                                Grammar &amp; Style Audit
+                            </h3>
+                            <span id="passive-count-badge" class="text-xs font-mono text-slate-400"></span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-3">Syntactic errors, passive voice alerts, and redundancies.</p>
+                        <div id="grammar-issues-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5 border border-slate-800 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <i class="fas fa-gem text-emerald-400" aria-hidden="true"></i>
+                                Vocabulary Enhancer
+                            </h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-3">Elevate basic words into articulate, professional expressions.</p>
+                        <div id="vocab-upgrades-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- Radar + Metrics -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-panel rounded-2xl p-5 border border-slate-800 shadow-lg">
+                        <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-indigo-400" aria-hidden="true"></i>
+                            Competency Radar
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-3">Balanced view across all 4 rubric pillars + confidence.</p>
+                        <div class="h-64 w-full relative">
+                            <canvas id="performance-radar-chart" aria-label="Communication competency radar chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 glass-panel rounded-2xl p-5 border border-slate-800 shadow-lg flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                                <i class="fas fa-gauge-high text-indigo-400" aria-hidden="true"></i>
+                                Pacing &amp; Speech Analytics
+                            </h3>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase block">Total Words</span>
+                                    <span id="metric-word-count" class="text-lg font-bold text-white font-mono">--</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase block">Readability</span>
+                                    <span id="metric-readability" class="text-lg font-bold text-white font-mono">--</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase block">Speaking Rate</span>
+                                    <span id="metric-wpm" class="text-lg font-bold text-white font-mono">--</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase block">Pacing Status</span>
+                                    <span id="metric-pace-status" class="text-xs font-semibold text-indigo-300 block truncate mt-1">--</span>
+                                </div>
+                            </div>
+
+                            <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2">
+                                <i class="fas fa-clipboard-check text-indigo-400" aria-hidden="true"></i>
+                                Actionable Coaching Recommendations
+                            </h3>
+                            <ul id="recommendations-list" class="space-y-2"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: AI MOCK INTERVIEWER                                -->
+        <!-- ========================================================= -->
+        <div id="panel-interview" role="tabpanel" aria-labelledby="tab-interview" hidden class="space-y-8">
+            <section class="glass-panel rounded-2xl p-6 border border-slate-800 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <div class="lg:col-span-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30 mb-3">
+                            <i class="fas fa-robot" aria-hidden="true"></i> Voice-Enabled Adaptive Interviewer
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-white mb-2">AI Mock Interview Simulator</h2>
+                        <p class="text-sm text-slate-300">
+                            The AI interviewer reads questions aloud using speech synthesis, evaluates your answer on both <strong class="text-indigo-300">communication fluency</strong> and <strong class="text-emerald-300">STAR/technical depth</strong>, and asks a tailored follow-up question.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/60 space-y-3">
+                        <div>
+                            <label for="interview-track-select" class="block text-xs font-bold text-indigo-400 uppercase mb-1">Interview Track</label>
+                            <select id="interview-track-select" class="w-full bg-slate-800 text-slate-100 text-sm rounded-lg p-2 border border-slate-700">
+                                {% for tr in interview_tracks %}
+                                    <option value="{{ tr.id }}">{{ tr.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <label for="interview-count-select" class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Questions</label>
+                                <select id="interview-count-select" class="bg-slate-800 text-slate-100 text-xs rounded-lg p-2 border border-slate-700">
+                                    <option value="3" selected>3 Questions (Quick)</option>
+                                    <option value="5">5 Questions (Full)</option>
+                                </select>
+                            </div>
+                            <button type="button" id="start-interview-btn" class="mt-4 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-lg shadow-indigo-600/30">
+                                <i class="fas fa-play mr-1.5" aria-hidden="true"></i> Start Interview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Interview Stage -->
+            <section id="interview-stage" class="hidden glass-panel rounded-2xl p-6 border border-slate-800 shadow-xl space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-violet-600/30 border border-violet-500/40 flex items-center justify-center text-violet-300" aria-hidden="true">
+                            <i class="fas fa-user-tie text-lg"></i>
+                        </div>
+                        <div>
+                            <span id="interview-progress-badge" class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Question 1 of 3</span>
+                            <h3 id="interview-track-title" class="text-base font-bold text-white">Interview Track</h3>
+                        </div>
+                    </div>
+                    <button type="button" id="speak-question-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fas fa-volume-high text-indigo-400" aria-hidden="true"></i> Read Question Aloud
+                    </button>
+                </div>
+
+                <!-- Interviewer Question Box -->
+                <div class="p-5 rounded-xl bg-slate-900/90 border border-indigo-500/30">
+                    <p id="interview-question-text" class="text-lg font-bold text-white leading-snug mb-2"></p>
+                    <p id="interview-question-tip" class="text-xs text-indigo-300"></p>
+                </div>
+
+                <!-- Candidate Answer Controls -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button type="button" id="interview-mic-btn" aria-label="Record interview answer" class="w-11 h-11 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition">
+                                <i class="fas fa-microphone" aria-hidden="true"></i>
+                            </button>
+                            <span id="interview-mic-status" class="text-xs text-slate-300 font-medium">Click mic to speak your answer, or type below</span>
+                        </div>
+                        <span id="interview-timer" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 text-slate-300">00:00</span>
+                    </div>
+
+                    <label for="interview-answer-input" class="visually-hidden">Your Interview Answer</label>
+                    <textarea id="interview-answer-input" rows="4" class="w-full bg-slate-900 text-slate-100 placeholder-slate-400 p-4 rounded-xl border border-slate-700 text-sm" placeholder="Speak or type your interview response here..."></textarea>
+
+                    <div class="flex justify-end gap-3">
+                        <button type="button" id="submit-interview-answer-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold transition flex items-center gap-2">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Submit Answer for Review
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Per-Question Evaluation Feedback -->
+                <div id="interview-feedback-box" class="hidden p-5 rounded-xl bg-slate-900/70 border border-emerald-500/30 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-emerald-400">Answer Evaluation</span>
+                            <h4 class="text-lg font-bold text-white">Readiness Score: <span id="iv-q-score" class="font-mono text-emerald-300">--</span>/100</h4>
+                        </div>
+                        <div class="flex gap-3 text-xs">
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700">Fluency: <strong id="iv-q-fluency">--</strong></span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700">Content Depth: <strong id="iv-q-depth">--</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                            <span class="font-bold text-indigo-300 block mb-1">Interviewer Content Notes:</span>
+                            <ul id="iv-content-notes" class="list-disc list-inside text-slate-300 space-y-1"></ul>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                            <span class="font-bold text-emerald-300 block mb-1">Stronger Way to Phrase It:</span>
+                            <p id="iv-pro-rewrite" class="text-slate-200 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-violet-950/40 border border-violet-500/30 text-xs">
+                        <span class="font-bold text-violet-300 block mb-1"><i class="fas fa-comment-dots mr-1" aria-hidden="true"></i> Adaptive Follow-Up Probe:</span>
+                        <p id="iv-follow-up" class="text-slate-100 font-medium"></p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="button" id="next-interview-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                            Next Question <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interview Final Summary -->
+            <section id="interview-summary" class="hidden glass-panel rounded-2xl p-6 border border-emerald-500/40 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-emerald-400">Mock Interview Complete</span>
+                        <h3 class="text-2xl font-extrabold text-white">Overall Interview Readiness: <span id="iv-final-score" class="text-emerald-300 font-mono">--</span>/100</h3>
+                    </div>
+                    <button type="button" id="restart-interview-btn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+                        Start Another Interview
+                    </button>
+                </div>
+                <div id="iv-summary-breakdown" class="space-y-3"></div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: VOCABULARY & PRONUNCIATION LAB                     -->
+        <!-- ========================================================= -->
+        <div id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden class="space-y-8">
+            <section class="glass-panel rounded-2xl p-6 border border-slate-800 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-white mb-1">Vocabulary &amp; Pronunciation Trainer</h2>
+                        <p class="text-xs text-slate-300">Listen to executive words at normal or slow speed, practice pronouncing them aloud, or take an interactive upgrade quiz.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" id="refresh-quiz-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+                            <i class="fas fa-shuffle mr-1.5" aria-hidden="true"></i> New Quiz Set
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz Section -->
+                <div class="p-5 rounded-xl bg-slate-900/80 border border-indigo-500/30 mb-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider">
+                            <i class="fas fa-circle-question mr-1.5" aria-hidden="true"></i> Executive Word Upgrade Quiz
+                        </h3>
+                        <span id="quiz-score-pill" class="text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700">Score: 0 / 0</span>
+                    </div>
+                    <p id="quiz-question-prompt" class="text-base font-bold text-white mb-4">Loading quiz...</p>
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+                    <div id="quiz-feedback" class="hidden p-3 rounded-lg text-xs"></div>
+                    <div class="flex justify-end mt-3">
+                        <button type="button" id="next-quiz-btn" class="hidden px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700">
+                            Next Question <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pronunciation & Flashcard Grid -->
+                <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fas fa-headphones text-emerald-400" aria-hidden="true"></i>
+                    Pronunciation Studio &amp; Executive Flashcards
+                </h3>
+                <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: PROGRESS & ANALYTICS (SQLITE)                      -->
+        <!-- ========================================================= -->
+        <div id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" hidden class="space-y-8">
+            <section class="glass-panel rounded-2xl p-6 border border-slate-800 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-white mb-1">Student Progress &amp; SQLite Analytics</h2>
+                        <p class="text-xs text-slate-300">Persistent performance tracking across speech practice and mock interviews.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" id="refresh-analytics-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700">
+                            <i class="fas fa-rotate mr-1" aria-hidden="true"></i> Refresh
+                        </button>
+                        <a href="/api/export/csv" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fas fa-file-csv" aria-hidden="true"></i> Export CSV Report
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase block">Total Sessions</span>
+                        <span id="kpi-sessions" class="text-2xl font-extrabold text-white font-mono">0</span>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase block">Average Score</span>
+                        <span id="kpi-avg" class="text-2xl font-extrabold text-indigo-400 font-mono">0</span>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase block">Best Score</span>
+                        <span id="kpi-best" class="text-2xl font-extrabold text-emerald-400 font-mono">0</span>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase block">Words Practiced</span>
+                        <span id="kpi-words" class="text-2xl font-extrabold text-white font-mono">0</span>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 col-span-2 md:col-span-1">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase block">Quiz Accuracy</span>
+                        <span id="kpi-vocab-acc" class="text-2xl font-extrabold text-violet-400 font-mono">0%</span>
+                    </div>
+                </div>
+
+                <!-- Score Progression Chart -->
+                <div class="bg-slate-900/70 p-5 rounded-xl border border-slate-800 mb-8">
+                    <h3 class="text-sm font-bold text-white mb-3">Fluency &amp; Score Progression Trend</h3>
+                    <div class="h-64 w-full relative">
+                        <canvas id="trend-line-chart" aria-label="Score progression over time"></canvas>
+                    </div>
+                </div>
+
+                <!-- History Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <caption class="text-left text-sm font-bold text-white p-3 bg-slate-900 border-b border-slate-800">
+                            Recorded Evaluation Sessions
+                        </caption>
+                        <thead>
+                            <tr class="bg-slate-900/90 text-slate-300 uppercase text-[11px]">
+                                <th scope="col" class="p-3 border-b border-slate-800">Date</th>
+                                <th scope="col" class="p-3 border-b border-slate-800">Student</th>
+                                <th scope="col" class="p-3 border-b border-slate-800">Mode / Scenario</th>
+                                <th scope="col" class="p-3 border-b border-slate-800">Score</th>
+                                <th scope="col" class="p-3 border-b border-slate-800">Grade</th>
+                                <th scope="col" class="p-3 border-b border-slate-800">Words</th>
+                                <th scope="col" class="p-3 border-b border-slate-800">Fillers</th>
+                                <th scope="col" class="p-3 border-b border-slate-800">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body" class="divide-y divide-slate-800 bg-slate-950/60">
+                            <tr>
+                                <td colspan="8" class="p-4 text-center text-slate-400">No sessions recorded yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Academic Documentation Reference Footer Card -->
+        <section id="about-project" class="mt-12">
+            <div class="glass-panel rounded-2xl p-6 border border-slate-800 shadow-xl">
+                <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="fas fa-book-bookmark text-indigo-400" aria-hidden="true"></i>
+                    Academic Submission Architecture Summary
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300">
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <h3 class="font-bold text-indigo-300 mb-1">1. Multi-Modal Input &amp; Web Audio</h3>
+                        <p class="text-slate-400">Combines HTML5 Web Speech API transcription, Web Audio API real-time waveform visualization, and Speech Synthesis for spoken feedback.</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <h3 class="font-bold text-emerald-300 mb-1">2. Hybrid NLP &amp; Rewrite Engine</h3>
+                        <p class="text-slate-400">Runs offline rule-based syntax checking, passive voice detection, confidence scoring, Flesch readability, and deterministic + optional Gemini rewriting.</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <h3 class="font-bold text-violet-300 mb-1">3. Persistent SQLite Analytics</h3>
+                        <p class="text-slate-400">Stores every speech and interview score in <code class="text-indigo-300">speaksmart.db</code>, generating progress trend charts and downloadable CSV/PDF academic reports.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800/80 bg-slate-900/40 py-5 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>SpeakSmart AI Pro &mdash; Academic Capstone Project</p>
+            <p>Python &bull; Flask &bull; SQLite &bull; Web Speech &amp; Audio APIs</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- NATIVE DIALOG 1: ACADEMIC EVALUATION REPORT               -->
+    <!-- ========================================================= -->
+    <dialog id="report-dialog" closedby="any" aria-labelledby="report-dialog-title" class="bg-white text-slate-900 rounded-2xl max-w-3xl w-full p-8 shadow-2xl border border-slate-300">
+        <div class="border-b-2 border-indigo-600 pb-4 mb-6 flex items-start justify-between gap-4">
+            <div>
+                <h1 id="report-dialog-title" class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+                    ACADEMIC COMMUNICATION EVALUATION REPORT
+                </h1>
+                <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">
+                    SpeakSmart AI Pro &mdash; Fluency &amp; Grammatical Proficiency Assessment
+                </p>
+            </div>
+            <form method="dialog" class="no-print">
+                <button type="submit" aria-label="Close report dialog" class="text-slate-500 hover:text-slate-800 text-lg font-bold p-2 rounded-lg">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+            <div>
+                <span class="text-slate-500 font-semibold block">Candidate Name / ID:</span>
+                <span id="report-candidate-name" class="font-bold text-slate-800 text-sm">--</span>
+            </div>
+            <div>
+                <span class="text-slate-500 font-semibold block">Evaluation Timestamp:</span>
+                <span id="report-date" class="font-bold text-slate-800">--</span>
+            </div>
+            <div>
+                <span class="text-slate-500 font-semibold block">Assigned Scenario:</span>
+                <span id="report-scenario" class="font-bold text-indigo-600">--</span>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <table class="w-full text-left text-xs border-collapse border border-slate-300">
+                <caption class="visually-hidden">Weighted Communication Evaluation Rubric</caption>
+                <thead>
+                    <tr class="bg-slate-100 text-slate-700 font-bold uppercase">
+                        <th scope="col" class="border border-slate-300 p-2.5">Evaluation Parameter</th>
+                        <th scope="col" class="border border-slate-300 p-2.5">Weight</th>
+                        <th scope="col" class="border border-slate-300 p-2.5">Score</th>
+                        <th scope="col" class="border border-slate-300 p-2.5">Methodology</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="border border-slate-300 p-2.5 font-medium">Grammatical Accuracy &amp; Syntax</td>
+                        <td class="border border-slate-300 p-2.5">25%</td>
+                        <td id="rep-grammar" class="border border-slate-300 p-2.5 font-bold font-mono">--</td>
+                        <td class="border border-slate-300 p-2.5 text-slate-600">Syntax &amp; agreement rules</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2.5 font-medium">Vocabulary Richness &amp; Diversity</td>
+                        <td class="border border-slate-300 p-2.5">25%</td>
+                        <td id="rep-vocab" class="border border-slate-300 p-2.5 font-bold font-mono">--</td>
+                        <td class="border border-slate-300 p-2.5 text-slate-600">Type-token ratio &amp; precision</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2.5 font-medium">Filler Word &amp; Hesitation Control</td>
+                        <td class="border border-slate-300 p-2.5">25%</td>
+                        <td id="rep-fillers" class="border border-slate-300 p-2.5 font-bold font-mono">--</td>
+                        <td class="border border-slate-300 p-2.5 text-slate-600">Hesitation density ratio</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2.5 font-medium">Fluency, Readability &amp; Pace</td>
+                        <td class="border border-slate-300 p-2.5">25%</td>
+                        <td id="rep-fluency" class="border border-slate-300 p-2.5 font-bold font-mono">--</td>
+                        <td class="border border-slate-300 p-2.5 text-slate-600">Flesch ease &amp; WPM</td>
+                    </tr>
+                    <tr class="bg-indigo-50 font-bold">
+                        <td class="border border-slate-300 p-2.5 text-indigo-900 text-sm">Aggregate Assessment Score</td>
+                        <td class="border border-slate-300 p-2.5 text-indigo-900">100%</td>
+                        <td id="report-overall-score" class="border border-slate-300 p-2.5 text-indigo-900 text-base font-mono">--</td>
+                        <td class="border border-slate-300 p-2.5 text-indigo-900">
+                            <span id="report-grade">Grade --</span> (<span id="report-level">--</span>)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center text-xs mb-6">
+            <div class="p-2 border border-slate-200 rounded-lg">
+                <span class="text-slate-500 block">Total Words</span>
+                <span id="rep-words" class="font-bold text-slate-800 text-sm">--</span>
+            </div>
+            <div class="p-2 border border-slate-200 rounded-lg">
+                <span class="text-slate-500 block">Filler Count</span>
+                <span id="rep-fillers-count" class="font-bold text-slate-800 text-sm">--</span>
+            </div>
+            <div class="p-2 border border-slate-200 rounded-lg">
+                <span class="text-slate-500 block">Pace</span>
+                <span id="rep-pace" class="font-bold text-slate-800 text-sm">--</span>
+            </div>
+            <div class="p-2 border border-slate-200 rounded-lg">
+                <span class="text-slate-500 block">Confidence</span>
+                <span id="rep-confidence" class="font-bold text-slate-800 text-sm">--</span>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <h2 class="text-xs font-bold uppercase text-slate-700 tracking-wider mb-2">Examiner Feedback &amp; Action Plan:</h2>
+            <ul id="report-action-items" class="list-disc list-inside text-xs text-slate-700 space-y-1"></ul>
+        </div>
+
+        <div class="pt-6 border-t border-slate-200 grid grid-cols-2 gap-8 text-xs text-slate-500">
+            <div>
+                <div class="h-10 border-b border-dashed border-slate-300 mb-1"></div>
+                <span>Candidate Signature</span>
+            </div>
+            <div class="text-right">
+                <div class="h-10 border-b border-dashed border-slate-300 mb-1"></div>
+                <span>Faculty / Examiner Signature</span>
+            </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3 no-print">
+            <form method="dialog">
+                <button type="submit" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs">
+                    Close
+                </button>
+            </form>
+            <button type="button" id="print-report-btn" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center gap-2">
+                <i class="fas fa-print" aria-hidden="true"></i> Print / Save as PDF
+            </button>
+        </div>
+    </dialog>
+
+    <!-- ========================================================= -->
+    <!-- NATIVE DIALOG 2: AI & VOICE SETTINGS                      -->
+    <!-- ========================================================= -->
+    <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title" class="bg-slate-900 text-slate-100 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-700">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+            <h1 id="settings-dialog-title" class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fas fa-sliders text-indigo-400" aria-hidden="true"></i> AI &amp; Voice Settings
+            </h1>
+            <form method="dialog">
+                <button type="submit" aria-label="Close settings dialog" class="text-slate-400 hover:text-white p-1.5 rounded-lg">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="space-y-4 text-xs">
+            <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-emerald-200">
+                <strong>Offline-First Guarantee:</strong> SpeakSmart AI works 100% locally with zero API keys required. Adding a Gemini API key below is completely optional for enhanced AI rewrites and follow-ups.
+            </div>
+
+            <div>
+                <label for="gemini-key-input" class="block font-bold text-slate-300 mb-1">
+                    Optional Gemini API Key (stored in current browser session only)
+                </label>
+                <input type="password" id="gemini-key-input" autocomplete="off" placeholder="AIza... (leave empty for 100% local mode)" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-slate-100">
+            </div>
+
+            <div>
+                <label for="tts-voice-select" class="block font-bold text-slate-300 mb-1">
+                    Interviewer &amp; Pronunciation Voice
+                </label>
+                <select id="tts-voice-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-slate-100">
+                    <option value="">Default System English Voice</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 flex justify-end gap-2">
+            <button type="button" id="clear-gemini-key-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+                Use Offline Mode Only
+            </button>
+            <button type="button" id="save-settings-btn" autofocus class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+                Save Preferences
+            </button>
+        </div>
+    </dialog>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
